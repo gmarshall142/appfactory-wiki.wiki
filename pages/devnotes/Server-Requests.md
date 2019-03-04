@@ -1,6 +1,6 @@
-#Server Requests
+# Server Requests
 
-###Overview
+### Overview
 Server Requests allow an actions (notification, logging, debugging, capture history record, etc) with a server request 
 REST api call.  There are two steps in providing this functionality:
 * Annotate or decorate server API functions with processing that provides additional processing to the existing function.  
@@ -13,7 +13,7 @@ the data that exists in the REST query.
 >Current Implementation: The request/action are associated and configured in the [Server Request Actions 
 Maintenance](Server-Request-Actions(Server Request Maintenance)) screen.
 
-###Event Attributes
+### Event Attributes
 1. Action - This is the action that will be performed such as database update, logging, email notification, debugging 
 call.  Processing for each action is done by a mixture of fixed coding and JSON configuration data that provides the 
 specifics of the data that is processed.
@@ -28,7 +28,7 @@ request to the data used in the action processing.
 >Current Implementation: Text sent during a notification using {{}} to specify data elements that will be replaced.
  
 
-####History JSON
+#### History JSON
 * table - apptables.id for the table that is being queried
 * action - 'add'
 * columns - array of objects with 'id', 'type', 'attribute' attributes
@@ -65,13 +65,13 @@ Example:
     ]
 }
 ```
-####Email JSON
+#### Email JSON
 * table - apptables.id for the table that is being queried
 * columns - array of objects with 'id', 'type', 'attribute' attributes
   * id - appcolumns.id for the data element
   * type - where in the request data object that the data can be found; 'data', 'state', 'request'
   * attribute - data element name
-####Email Template
+#### Email Template
 ``` javascript
 All,
 
@@ -83,7 +83,7 @@ Status: {{status}}
 Priority: {{priority}}
 ```
 
-###Request Query Data
+### Request Query Data
 Currently only appformController requests support actionProcessing extensions.  The add and update processing extends the
 data available for post processing by doing the following:
 1. Returns an extended query using the procedure __formRecordFindById__ which returns the record and data from referenced 
