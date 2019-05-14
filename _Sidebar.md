@@ -2,6 +2,7 @@
 
 * [Administration Pages](Admin-Overview "Administration Overview")
 * [Application Pages](Application-Pages "Application Pages")
+* [Application Security](Application-Security "Application Security")
 
 [Developer Guide](Developer-Notes "Develper Guild")
 * [Developer Environment](Dev-Env, "Developer Environment Variables")
