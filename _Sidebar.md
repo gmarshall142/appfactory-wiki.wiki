@@ -4,6 +4,7 @@
 * [Application Pages](Application-Pages "Application Pages")
 
 [Developer Guide](Developer-Notes "Develper Guild")
+* [Developer Environment](Dev-Env, "Developer Environment Variables")
 * [Workflow Processing](Workflow-Processing "Workflow Processing Notes")
 * [Adhoc Reports](Adhoc-Dev-Overview "Adhoc developer overview")
 * [Formio](Formio "Formio.js Overview")
