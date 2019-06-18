@@ -34,5 +34,4 @@ reference the workflow state table twice, once for the 'statein' and once for th
 requires that the results display the state label column twice providing the labels for each state.
 
 [[/images/adhoc/report-builder/state-transition=states-in-and-out.png|Example of report with multiple references.]]
-[[/images/appfactory/administration/pages.png|Page Maintenance]]
  
