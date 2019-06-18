@@ -33,5 +33,5 @@ a foriegn key may be used twice in the query.  An example would be in a workflow
 reference the workflow state table twice, once for the 'statein' and once for the 'stateout' of the transition.  This
 requires that the results display the state label column twice providing the labels for each state.
 
-[[/images/adhoc/report-builder/state-transition=states-in-and-out.png|Example of report with multiple references.]]
+[[/images/adhoc/report-builder/state-transition-states-in-and-out.png|Example of report with multiple references.]]
  
