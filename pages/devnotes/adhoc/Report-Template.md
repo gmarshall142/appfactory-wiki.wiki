@@ -26,3 +26,12 @@ _TBD_
     * linkColumn [String] - name of the foreign key column in the related table  
     NOTE: linkColumn could be derived from the relatedto column ID; the question would be where to capture this information     
  
+#### Columns References
+Columns that are not in the primary lookup table need to be populated by referencing other data in the query.  This needs
+to be defined in the template in order to build the SQL for the query on the server.  In addition it is possible that
+a foriegn key may be used twice in the query.  An example would be in a workflow state transition record that may 
+reference the workflow state table twice, once for the 'statein' and once for the 'stateout' of the transition.  This
+requires that the results display the state label column twice providing the labels for each state.
+
+[[/images/adhoc/report-builder/state-transition=states-in-and-out.png|Example of report with multiple references.]]
+ 
