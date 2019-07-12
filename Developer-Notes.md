@@ -1,6 +1,7 @@
 # Developer Notes
 
 ## Application Functionality
+* [Attachments](Attachments "Attachment functionality and technical issues")
 * [Server Requests](Server-Requests "Server Requests")
 
 ## Workflow
@@ -11,4 +12,4 @@
 
 ## Formio.js
 * [Custom Select Component](Select-Component "Custom Select Component")
-
+* [Formiojs Version Updates](Formio-Versions "Formiojs version update issues")
