@@ -4,21 +4,21 @@ The following are notes regarding the attachment functionality and technical iss
 
 #### Processing Steps
 1. Select one or more files in the form file upload component.  
-    a. File upload component calls /files/upload  
-    b. Database function _attachmentAddUpload_ is called    
-        b1. creates __attachment__ record  
-        b2. creates __userattachments__ record to link the attachment with the user  
-    c. Returns link to download the file from the uploads directory  
+    * File upload component calls /files/upload  
+    * Database function _attachmentAddUpload_ is called    
+        * creates __attachment__ record  
+        * creates __userattachments__ record to link the attachment with the user  
+    * Returns link to download the file from the uploads directory  
 2. User submits the form with files selected in the file upload component  
-    a. appformController form add or form update functions are called
-    b. After the form record is inserted/updated the __formController.updateAttachments__ is called  
-        b1. The application directory is created if it does not exist  
-        b2. The file is moved from the uploads directory to the application directory  
-        b3. Database function _attachmentUpdate_ is called  
-            b3a. The __attachment.location__ is updated for the new location  
-            b3b. The __userattachments__ link is removed  
-            b3c. A __tableattachments__ link is created for the table/record being updated  
-        b4. If there is a server action to save to a history file a __tableattachments__ link is created to the history
+    * appformController form add or form update functions are called  
+    * After the form record is inserted/updated the __formController.updateAttachments__ is called  
+        * The application directory is created if it does not exist  
+        * The file is moved from the uploads directory to the application directory  
+        * Database function _attachmentUpdate_ is called  
+            * The __attachment.location__ is updated for the new location  
+            * The __userattachments__ link is removed  
+            * A __tableattachments__ link is created for the table/record being updated  
+        * If there is a server action to save to a history file a __tableattachments__ link is created to the history
         record
   
 #### Formio File Upload Component
@@ -55,4 +55,7 @@ following attributes are of interest:
     __tableattachments__ link record  
     * _attachmentAddLink_ - creates a __tableattachments__ link record (used for a History record)  
 #### History Links
-
+NOTE: Currently if a server action for a 'database' action is defined a link record will be created for the new record 
+and each attachment found in the form being updated.  If this needs to be done selectively then an attribute can be 
+added to the server action.
+ 
