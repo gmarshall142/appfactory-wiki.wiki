@@ -33,6 +33,9 @@ following attributes are of interest:
     `{ "withCredentials": true }`
     * API Tab - no Application/Category/Test Field Mapping is required because the attachments are not stored in a 
     column in the table but instead a link table is used 
+NOTE: The Url attribute above is hard coded and should be replaced with a DNS name that can be redirected for the 
+environment that is being targeted.   
+[[/images/attachments/file-upload-component-file-dialog.png|File Upload Components File Dialog Attributes]]
     
 #### REST API 
 * POST /files/upload => uploadFiles() - stores file in uploads directory and links file to user
