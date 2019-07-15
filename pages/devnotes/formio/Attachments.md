@@ -32,8 +32,8 @@ following attributes are of interest:
     * Custom request options - add withCredential attribute
     `{ "withCredentials": true }`
     * API Tab - no Application/Category/Test Field Mapping is required because the attachments are not stored in a 
-    column in the table but instead a link table is used 
-NOTE: The Url attribute above is hard coded and should be replaced with a DNS name that can be redirected for the 
+    column in the table but instead a link table is used   
+__NOTE__: The Url attribute above is hard coded and should be replaced with a DNS name that can be redirected for the 
 environment that is being targeted.   
 [[/images/attachments/file-upload-component-file-dialog.png|File Upload Components File Dialog Attributes]]
     
@@ -58,7 +58,7 @@ environment that is being targeted.
     __tableattachments__ link record  
     * _attachmentAddLink_ - creates a __tableattachments__ link record (used for a History record)  
 #### History Links
-NOTE: Currently if a server action for a 'database' action is defined a link record will be created for the new record 
+__NOTE__: Currently if a server action for a 'database' action is defined a link record will be created for the new record 
 and each attachment found in the form being updated.  If this needs to be done selectively then an attribute can be 
 added to the server action.
  
