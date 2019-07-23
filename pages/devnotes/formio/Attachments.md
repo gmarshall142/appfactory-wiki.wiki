@@ -1,5 +1,3 @@
-## Attachments
-
 The following are notes regarding the attachment functionality and technical issues.
 
 #### Processing Steps
@@ -62,3 +60,19 @@ __NOTE__: Currently if a server action for a 'database' action is defined a link
 and each attachment found in the form being updated.  If this needs to be done selectively then an attribute can be 
 added to the server action.
  
+#### Initial Upload of Files and Reloading User Attachments
+When a file is initially selected or dragged and dropped into the file upload component the file is upload to the 
+server, stored in a temporary directory, and linked with the current user.  When the form is submitted the file is 
+moved to the application directory and the file is linked to the form record.  If a user selects a file but leaves the
+page without submitting the form the file remains in the temporary storage directory and linked to the user.  Whenever
+a user views a form containing a file upload component any files that are linked to that user are relisted in the file
+upload component.  The user can then submit the files associating them with a form record or delete them by clicking
+the 'x' button displayed with the file.
+[[/images/attachments/file-upload-component-list.png|File Upload Component With Files Listed]]
+
+##### Reloading User Attachments in a Form
+In order to reload existing linked files for a user it is necessary to add a _userattachments_ action for the form 
+_load_ event.  The _action data_ for the event/action specifies the form file upload component name.  In the following
+example the file upload component name is 'attachment':  
+`{"component":"attachment"}`
+
