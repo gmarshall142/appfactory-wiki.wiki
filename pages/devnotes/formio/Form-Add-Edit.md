@@ -36,7 +36,7 @@ display only in edit mode.
 ##### Advanced Conditions Scripting
 [[/images/formio forms/add-edit/conditional script.png|Form Builder View]] 
 
-This snapshot shows the Issue Type field editing with the Conditional Tab selected and the Advanced Conditions selected.
+This snapshot shows the Issue Type field editing with the Conditional Tab and the Advanced Conditions selected.
   The scripting is done in the JavaScript field and the script shows the component when the data.id <= 0:
 ``` javascript
 show = (data.id ? data.id <= 0 : true);
@@ -45,6 +45,31 @@ The label version is shown when the data.id > 0:
 ``` javascript
 show = (data.id ? data.id > 0 : false);
 ```
+The fields are mapped to the database differently depending on whether they are editable.  For the editable field
+control the data is mapped in a normal fashion by specifying the app/table/column in the API tab:
+[[/images/formio forms/add-edit/editable-mapping.png|Form Builder View]] 
+
+For the disabled display of the field the Disabled attribute is checked on the Display tab and the Calculated Value is
+scripted on the Data tab.  This loads the component value using data that is retrieved when loading the page and added 
+to the formio form.   
+The script from the Calculated Value in the form builder form field:
+``` javascript
+value = (form.customData && form.customData.formData ?
+	form.customData.formData.issuetype :
+	'');
+```
+The application script that adds the downloaded data to the formio.form so that it is available for the value update:
+``` javascript
+  setFormData = (data) => {
+    const form = this.formio.form;
+    form.customData = data;
+  };
+```
+
+
+__Fields That Appear in only One Mode
+The Action and Details fields only appear when editing a Work Request.  Again this is done by using the Advanced 
+Conditions scripting.
 
 
   
