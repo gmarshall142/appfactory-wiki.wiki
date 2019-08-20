@@ -34,7 +34,7 @@ The issue type, activity, priority, and status fields are examples of fields tha
 display only in edit mode.  
 
 ##### Advanced Conditions Scripting
-[[/images/formio forms/add-edit/conditional scripting.png|Form Builder View]] 
+[[/images/formio forms/add-edit/conditional script.png|Form Builder View]] 
 
 This snapshot shows the Issue Type field editing with the Conditional Tab selected and the Advanced Conditions selected.
   The scripting is done in the JavaScript field and the script shows the component when the data.id <= 0:
