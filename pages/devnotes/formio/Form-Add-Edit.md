@@ -8,12 +8,43 @@ the following images.
 
 The following images show the Work Request Maintenance screen in both the add and edit modes:
 
+##### Add a new work request.   
 [[/images/formio forms/add-edit/work request maint add mode.png|Work Request Maintenance - Add Mode]]  
-Add a new work request.   
+##### Edit an existing record changing the action to be taken on the work request and provide details.    
 [[/images/formio forms/add-edit/work request maint edit mode.png|Work Request Maintenance - Edit Mode]]   
-Edit an existing record changing the action to be taken on the work request and provide details.    
 
+### Form Builder 
 
+The following shows the above forms in the form builder.
+
+##### Form Builder View of the Maintenance Screens.    
+[[/images/formio forms/add-edit/form builder view of work request maint.png|Form Builder View]]   
+
+The different field modes are achieved by having the fields on the form twice; once for the enabled component such as
+a select control and once for the static display as a label.  Fields that only appear in one mode or are editable in 
+both modes are on the form once and can be shown/hidden using advanced conditions.
+
+### Field Examples
+
+__Fields Editable in both Modes__  
+The Subject and Attachment fields are active in both modes.
+
+__Fields Enabled/Disabled in Add/Edit Modes__   
+The issue type, activity, priority, and status fields are examples of fields that enabled for a new record, but are
+display only in edit mode.  
+
+##### Advanced Conditions Scripting
+[[/images/formio forms/add-edit/conditional scripting.png|Form Builder View]] 
+
+This snapshot shows the Issue Type field editing with the Conditional Tab selected and the Advanced Conditions selected.
+  The scripting is done in the JavaScript field and the script shows the component when the data.id <= 0:
+``` javascript
+show = (data.id ? data.id <= 0 : true);
+```
+The label version is shown when the data.id > 0:
+``` javascript
+show = (data.id ? data.id > 0 : false);
+```
 
 
   
