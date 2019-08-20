@@ -67,7 +67,7 @@ The application script that adds the downloaded data to the formio.form so that 
 ```
 
 
-__Fields That Appear in only One Mode
+__Fields That Appear in only One Mode__   
 The Action and Details fields only appear when editing a Work Request.  Again this is done by using the Advanced 
 Conditions scripting.
 
