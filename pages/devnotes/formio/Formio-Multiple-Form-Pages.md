@@ -38,5 +38,87 @@ time the work request is edited a history record is created.  The history record
 [[/images/formio forms/add-edit/work-request-maintenance-with-history.png|Work Request Maintenance Page with History List]]  
 
 ### Formio Display of the Second Table Data
+#### Displaying an Array of Data
+The query returning the history records returns a query.  This repeating data is handled by using a Datagrid Component 
+which is basically a content component which can be populated with other components to display data and will be repeated
+for each array element set in the Datagrid's 'value' attribute.  This is set in the Data tab Calculated Value using 
+javascript.  
+``` javascript
+value = (form.relatedData ? form.relatedData : [{}]);
+```
+### Rendering a History Record
+[[/images/formio forms/add-edit/history-record.png|History Record]]
+The data in the History records were rendered using HTML Components and the display of the data is described below.  The
+array element being processed can be accessed using the __'row'__ object.
+* Action - HTML Component; Display tab; Content javascript: 
+``` javascript
+<div class="well" style="font-weight: bold">Action:&nbsp;&nbsp;{{row.workflowactionid}}</div>
+```
+* History Transaction Date - HTML Component; Display tab; Content javascript: 
+``` javascript
+<div class="well">{{row.transactiondate}}&nbsp;</div>
+```
+* User Phone# - HTML Component; Display tab; Content javascript:
+``` javascript
+<div class="well">Phone:&nbsp;&nbsp;{{row.phone}}</div>
+```
+* Attachments - HTML Component that consists of a label and a <div> element where the attachment links will be created.
+In the 'Custom Default Value' javascript processing is used to add a link for each element in the row.attachments (an
+array).  A setTimeout is used to allow the DOM element to be rendered before attempting to append the links.    
+NOTE: This was done because nesting a second Datagrid component inside of the History Datagrid component caused issues.
+  * Display tab; Content javascript:
+``` javascript
+<div class="well">Attachments:</div>
+<div id="attachments-{{row.id}}"></div> 
+```  
+  * Data tab; Custom Default Value javascript:
+``` javascript
+const div = document.getElementById(`attachments-${row.id}`);
 
+if(div) {
+  const rowId = `attachments-${row.id}`;
 
+  setTimeout(() => {
+    const divElem = document.getElementById(rowId);
+	if(divElem.children.length === 0) {
+      _.forEach(row.attachments, (it) => {
+        const a = document.createElement("A");
+		a.href = it.link;
+	    a.appendChild(document.createTextNode(it.name));
+        divElem.appendChild(a);
+        divElem.appendChild(document.createElement("BR"));
+      });
+	}
+  }, 200);
+}
+```     
+* Details - HTML Component; Display tab; Content javascript:
+``` javascript
+<div class="well">{{row.details}}&nbsp;</div>
+```
+* Edit Link - HTML Component that has an onClick processing that creates an __'gotoItem'__ attribute on the 
+__'historyEditBtn'__ and then clicks the button.     
+NOTE: This was done because nesting a Button component inside of the History Datagrid component caused issues.
+  * Display tab; Content javascript:
+``` javascript
+<a href="javascript:void(0)"
+	id={{row.id}}
+	onClick="
+	var element = document.getElementById('historyEditBtn');
+	element.gotoItem = {key: this.id, keyAttribute: 'relatedData.id'};
+  element.click();
+  "
+>Edit</a>
+```
+  * historyEditBtn - Button Component that fires 'gotoDataItem' event when clicked
+    * Display tab;
+      * Action - Event
+      * Button Event - gotoDataItem 
+      * Hidden
+
+### Processing gotoDataItem event
+An event/action is defined for the __'gotoDataItem'__ event with a __'navigate'__ action.  Application.vue has a 
+gotoDataItem function which retrieves the item where the Edit was clicked and then processes using the 
+processEditAction function that saves the item to the store and then navigates to the specified page.
+  
+  
