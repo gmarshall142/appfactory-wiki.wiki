@@ -66,11 +66,75 @@ Example:
 }
 ```
 #### Email JSON
+The email action data provides a map of columns that will be returned in a query and then used in the email template.
 * table - apptables.id for the table that is being queried
 * columns - array of objects with 'id', 'type', 'attribute' attributes
   * id - appcolumns.id for the data element
   * type - where in the request data object that the data can be found; 'data', 'state', 'request'
   * attribute - data element name
+#### Email Action Data
+``` javascript
+{
+  "table": 122,
+  "columns": [
+    {
+      "id": 485,
+      "type": "data",
+      "attribute": "id"
+    },
+    {
+      "id": 489,
+      "type": "data",
+      "attribute": "updatedat"
+    },
+    {
+      "id": 481,
+      "type": "request",
+      "attribute": "statetransitionid"
+    },
+    {
+      "id": -1,
+      "type": "state",
+      "attribute": "name"
+    },
+    {
+      "id": -1,
+      "type": "state",
+      "attribute": "action"
+    },
+    {
+      "id": -1,
+      "type": "data",
+      "attribute": "subject"
+    },
+    {
+      "id": -1,
+      "type": "data",
+      "attribute": "issuetype"
+    },
+    {
+      "id": -1,
+      "type": "data",
+      "attribute": "activity"
+    },
+    {
+      "id": -1,
+      "type": "data",
+      "attribute": "status"
+    },
+    {
+      "id": -1,
+      "type": "data",
+      "attribute": "priority"
+    },
+    {
+      "id": 490,
+      "type": "request",
+      "attribute": "details"
+    }
+  ]
+}
+```  
 #### Email Template
 ``` javascript
 All,
