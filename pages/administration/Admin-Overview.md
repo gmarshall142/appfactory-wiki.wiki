@@ -23,6 +23,6 @@ Pages
   * [User Maintenance](Users "User Maintenance")
   * [Group Maintenance](Groups "Group Maintenance")
   * [Role Maintenance](Roles "Role Maintenance")
-* Contanct Us
+* Contact Us
   * Email Administrators (placeholder based on VTAMP)
   * Website Issues (placeholder based on VTAMP)

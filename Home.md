@@ -39,6 +39,6 @@ be based on the user's application authorization.
   * User Maintenance
   * Group Maintenance
   * Role Maintenance
-* Contanct Us
+* Contact Us
   * Email Administrators (placeholder based on VTAMP)
   * Website Issues (placeholder based on VTAMP)
