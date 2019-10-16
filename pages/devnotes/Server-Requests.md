@@ -78,9 +78,17 @@ All,
 Subject: {{subject}}
 
 Updated: {{updatedat}}
+State: {{name}}
+Action: {{action}}
 Activity: {{activity}}
 Status: {{status}}
 Priority: {{priority}}
+Details: {{details}}
+
+Thank you.
+{{username}}
+{{user.email}}
+{{user.phone}}
 ```
 
 ### Request Query Data
