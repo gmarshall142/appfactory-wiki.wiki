@@ -18,3 +18,4 @@
 
 ## Emails and SMTP Module
 * [SMTP Module](SMTP-Server "SMTP Server")
+* [Email Details](Email-Details "Email Details")
