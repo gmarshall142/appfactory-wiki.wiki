@@ -11,7 +11,9 @@ An adhoc report can have 'Actions' icons for edit and delete.  Result actions ca
 no actions.  When actions are specified it is necessary to define what action to take and the data that will be used.
 
 #### Edit
-When the user clicks on the edit icon they are navigated to a edit page in the application.
+When the user clicks on the edit icon they are navigated to a edit page in the application.  This requires an 
+event/action that is specific to the report template.  The event/action is associated with the report template using
+the _reporttemplateid_ column in the __formeventactions table__.
 
 Notes:
 * currently only one action is hard-coded to the Repair Task Maintenance in order to demonstrate the capabilities
