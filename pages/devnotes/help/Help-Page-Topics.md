@@ -18,3 +18,9 @@ top of the page so succinct information without images is probably the most help
 information in the page's form.  More elaborate information regarding an application can be provided on other pages 
 withing the Wiki.
  
+### Running the script
+The script is located in the services project: scripts/help/markdownDirectory.js and takes 3 parameters:
+1. Source - the directory of the .MD files
+2. Dest - the base help directory or __APPFACTORY_HELP_PATH__
+3. Directory - the base directory of the files, both source and destination.  The source directory will be walked to 
+get all files and subdirectories.
