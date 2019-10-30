@@ -24,5 +24,50 @@ docker tag node:latest localhost:5000/node
 docker push localhost:5000/node
 ```
 It is important to note the 'localhost:5000' preface which is necessary to target the private registry running on the
-localhost on port 5000.
+localhost on port 5000.  When using the images the 'localhost:5000' preface was used to reference the images.  The
+docker-compose.yml:
+``` javascript
+version: '3'
+
+services:
+  app1:
+    build: application
+    image: localhost:5000/load-balanced-app
+    container_name: app1
+    environment:
+      MESSAGE: 'First Instance'
+    networks:
+      static-network:
+        ipv4_address: 172.20.0.2
+    ports:
+      - 8081:8080
+  app2:
+    build: application
+    image: localhost:5000/load-balanced-app
+    container_name: app2
+    environment:
+      MESSAGE: 'Second Instance'
+    networks:
+      static-network:
+        ipv4_address: 172.20.0.3
+    ports:
+      - 8082:8080
+  nginx:
+    build: .
+    image: localhost:5000/load-balance-nginx
+    container_name: nginx
+    networks:
+      static-network:
+        ipv4_address: 172.20.0.4
+    ports:
+      - 8080:80
+
+networks:
+  static-network:
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+```
+
+
 
