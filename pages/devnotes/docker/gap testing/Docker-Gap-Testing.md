@@ -23,7 +23,22 @@ Docker using the Load command.  There were four images in the test application:
 * load-balanced-app - used node image
 * load-balance-nginx - used nginx image
 
-The following shows the session were the images were first cleared, then loaded from the TAR files, then the local 
+The following commands were used to save and load the images:
+``` javascript
+# saving images to a tar archive
+docker image save -o ~/docker/images/node.tar localhost:5000/node
+docker image save -o ~/docker/images/nginx.tar localhost:5000/nginx
+docker image save -o ~/docker/images/load-balanced-app.tar localhost:5000/load-balanced-app
+docker image save -o ~/docker/images/load-balance-nginx.tar localhost:5000/load-balance-nginx
+
+# loading an image
+docker image load -i ~/docker/images/node.tar
+docker image load -i ~/docker/images/nginx.tar
+docker image load -i ~/docker/images/load-balanced-app.tar
+docker image load -i ~/docker/images/load-balance-nginx.tar
+```
+
+The following shows the session where the images were first cleared, then loaded from the TAR files, then the local 
 images were reviewed. 
  
 ``` javascript
