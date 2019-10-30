@@ -1,8 +1,3 @@
-# Overview
-In order to run Docker behind a firewall it will be necessary to have a plan for getting both third party and project
-container images onto the Docker server.  The following is a short discussion of some of the testing that was done
-while determining the requirements for deploying to a Docker server.
-
 ## Test Application
 A test application was pulled from the Internet and updated to provide a sample application that uses both Node and 
 Nginx.  The test application consisting of an nginx container and a web app container.  When running there is a single
@@ -68,9 +63,3 @@ The files for this application are in the appfactory-docker repo: https://github
 in the 'nginx' directory.    
 To start: CD into the nginx directory and enter _'docker-compose up'_ on the commandline   
 To stop:  CD into the __nginx__ directory and enter _'docker-compose down'_ on the commandline
-
-
-
-## Private Registry
-
-## 
