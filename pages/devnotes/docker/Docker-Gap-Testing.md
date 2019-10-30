@@ -60,14 +60,14 @@ requests to the container's 8080 port.
 * Nginx - instance of the nginx container that acts as a router sending host 8080 requests to port 80 and
 load-balancing requests between the two web app instances.
 
-Repeated calls to localhost:8080 should switch between the two web application pages showing the following:
+Repeated calls to localhost:8080 should switch between the two web application pages showing the following:    
 [[/images/apps/sample app/first-instance.png|First Instance]]   
 [[/images/apps/sample app/second-instance.png|Second Instance]]   
 
 The files for this application are in the appfactory-docker repo: https://github.com/gmarshall142/appfactory-docker
-in the 'nginx' directory.  The application is started by going into the nginx directory and entering _'docker-compose 
-up'_ on the commandline which uses the docker-compose.yml file.  To stop the application enter _'docker-compose down'_
-in the same directory.
+in the 'nginx' directory.    
+To start: CD into the nginx directory and enter _'docker-compose up'_ on the commandline   
+To stop:  CD into the __nginx__ directory and enter _'docker-compose down'_ on the commandline
 
 
 
