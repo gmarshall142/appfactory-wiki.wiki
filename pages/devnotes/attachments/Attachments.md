@@ -68,7 +68,10 @@ page without submitting the form the file remains in the temporary storage direc
 a user views a form containing a file upload component any files that are linked to that user are relisted in the file
 upload component.  The user can then submit the files associating them with a form record or delete them by clicking
 the 'x' button displayed with the file.
-[[/images/attachments/file-upload-component-list.png|File Upload Component With Files Listed]]
+[[/images/attachments/file-upload-component-list.png|File Upload Component With Files Listed]]    
+__NOTE:__ When deleting uploaded attachments by clicking the 'x' button a REST call is made to the backend to remove
+the attachment and the link to the user.  The filename link has a _href_ attribute that is provided by the server when
+retrieving the attachment as the _url_ attribute in the JSON object.   
 
 ##### Reloading User Attachments in a Form
 In order to reload existing linked files for a user it is necessary to add a _userattachments_ action for the form 
