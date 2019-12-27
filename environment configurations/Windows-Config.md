@@ -38,7 +38,7 @@ This was created when the Windows VM was created, but can be checked by selectio
 VirtualBox toolbar.  The 'vboxnet0' adaptor was set to the following:
 [[/images/environment-configs/virtualbox/host-only network.png|Host-only Network]]
 #### Windows virtual machine
-Two 'Adaptors' are configured on the guest machine using the Settings dialog and going to the Network tab.
+Two 'Adaptors' are configured on the guest machine using the Settings dialog and going to the Network tab.  
 [[/images/environment-configs/virtualbox/guest-adapter1.png|Guest Adaptor 1]]   
 [[/images/environment-configs/virtualbox/guest-adapter2.png|Guest Adaptor 2]]
 
