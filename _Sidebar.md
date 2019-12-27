@@ -4,7 +4,7 @@
 * [Application Pages](Application-Pages "Application Pages")
 * [Application Security](Application-Security "Application Security")
 
-[Developer Guide](Developer-Notes "Develper Guild")
+[Developer Guide](Developer-Notes "Developer Guide")
 * [Developer Environment](Dev-Env, "Developer Environment Variables")
 * [Workflow Processing](Workflow-Processing "Workflow Processing Notes")
 * [Adhoc Reports](Adhoc-Dev-Overview "Adhoc developer overview")
@@ -13,3 +13,6 @@
   * [Formiojs Version Upgrade Issues](Formio-Versions "Formiojs version issues")
   
 [Sample Application](Sample-App "Sample Application")
+
+[Environment Configurations](Env-Configs "Environment Configurations")
+* [Windows Configuration](Windows-Config, "Windows Configuration")
