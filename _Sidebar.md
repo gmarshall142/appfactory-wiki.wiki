@@ -15,4 +15,4 @@
 [Sample Application](Sample-App "Sample Application")
 
 [Environment Configurations](Env-Configs "Environment Configurations")
-* [Windows Configuration](Windows-Config, "Windows Configuration")
+* [Windows Configuration](Windows-Config "Windows Configuration")
