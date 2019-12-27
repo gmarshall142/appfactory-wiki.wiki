@@ -23,12 +23,23 @@ Postgres database.
 The two way communication was setup by defining the VM's network with the host machine.  The VM was connected to a 
 host-only network adpator for communication between the host and guest machines and a NAT adaptor for Internet access. 
 #### Host-only Network
+Host-only Networking Description  
+
+With host-only networking, virtual box doesn't try to use a physical network adapter on the host. Instead in VirtualBox 
+you can create one or more (up to 8) virtual adapters for connections between the host and virtual machines created in 
+VirtualBox on the host.
+
+A VirtualBox host-only adapter can also function as a DHCP server to assign ip addresses to VirtualBox virtual machines.
+The host machine (and other virtual machines if any) can then connect to the virtual machines using these ip addresses 
+using ssh or sftp (provided an ssh server is running on the virtual machine).
+
+
 This was created when the Windows VM was created, but can be checked by selection File/Host Network Manager from the 
 VirtualBox toolbar.  The 'vboxnet0' adaptor was set to the following:
 [[/images/environment-configs/virtualbox/host-only network.png|Host-only Network]]
 #### Windows virtual machine
 Two 'Adaptors' are configured on the guest machine using the Settings dialog and going to the Network tab.
-[[/images/environment-configs/virtualbox/guest-adapter1.png|Guest Adaptor 1]]
+[[/images/environment-configs/virtualbox/guest-adapter1.png|Guest Adaptor 1]]   
 [[/images/environment-configs/virtualbox/guest-adapter2.png|Guest Adaptor 2]]
 
 
