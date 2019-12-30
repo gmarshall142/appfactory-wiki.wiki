@@ -130,8 +130,47 @@ environment variables are set in the GUEST machine:
 * VUE_APP_REST_PORT=3000
 * APPFACTORY_VOLUME_PATH=w:\
 
+#### Postgresql Database
+The Postgresql database runs on the HOST and is accessed using the POSTGRES_* environment variables.  In addition to
+using the environment variables to set connection variables it is also necessary to take steps on the HOST to allow the
+database connection from a machine other than the HOST machine.  The access is configured by modifications to the 
+following configuration files on the HOST:
+* modify __postgresql.conf__ file to allow connections using IP address; add the following 'listen_addresses' line:
+``` javascript
+#------------------------------------------------------------------------------
+# CONNECTIONS AND AUTHENTICATION
+#------------------------------------------------------------------------------
 
-# Postgresql Database
+# - Connection Settings -
+listen_addresses = '*'
+```     
+* modified postgresql pg_hba.conf file to allow requests to IP address by adding a line referencing the HOST IP
+``` javascript
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            trust
+host    all             all             192.168.1.4/24          trust
+```
 
 # Vue Web Application
+* Clone services repo and run npm install
+``` javascript 
+cd \workspace
+git clone https://github.com/gmarshall142/appfactory.git
+cd appfactory
+npm install
+```
+* Install Vue CLI
+``` javascript 
+npm install -g @vue/cli
+```
+* Environment Variables
+Environment variables are used to set development variables and the application protocol to use:
+* VUE_APP_EMAIL=geoff.marshal.ctr@navy.mil
+* VUE_APP_PSWD=password
+* VUE_APP_MODE=DEV
+* VUE_APP_LEVEL=debug
+* VUE_APP_PROTOCOL=http
+# env variables that control the sockjs callbacks from the Vue app
+* VUE_APP_WEB_HOST=__*guest IP*__
+* VUE_APP_WEB_PORT=8080
 
