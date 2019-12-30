@@ -44,8 +44,34 @@ __Host-only Adapter Configuration__
 __Internet Configuration__   
 [[/images/environment-configs/virtualbox/guest-adapter2.png|Guest Adaptor 2]]
 
+##### Software Installations
+Once the virtual machine can connect to the Internet it is possible to install Node, Git, and Webstorm (IDE) on the 
+virtual machine.
+
+* Install NPM/Node from https://nodejs.org/en/download/ (.msi)
+* Install Git by downloading from https://git-scm.com/downloads and running the installation.  
+* Install an IDE (Webstorm in this example)
+
 
 # Services REST API
+* Clone services repo and run npm install
+``` javascript 
+mkdir \workspace  
+cd \workspace
+git clone https://github.com/gmarshall142/appfactory-services.git
+rd appfactory-services services
+cd services
+npm install
+npm run build
+```
+* Setup a debug configuration that will run the services application (Webstorm example)
+This configuration will run the services application in debug mode.  Prior to starting the service the project build 
+script is run.
+__Services Debug Config    
+[[/images/environment-configs/virtualbox/services debug config.png|Services Debug Configuration]]
+__Services Debug Config Build Step__     
+[[/images/environment-configs/virtualbox/services debug config build step.png|Services Debug Configuration Build Step]]   
+  
 
 # Postgresql Database
 
