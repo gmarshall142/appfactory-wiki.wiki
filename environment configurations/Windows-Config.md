@@ -52,6 +52,13 @@ virtual machine.
 * Install Git by downloading from https://git-scm.com/downloads and running the installation.  
 * Install an IDE (Webstorm in this example)
 
+##### Shared Folders
+Disk shares are set to allow access of data on the host from the guest.  These can be used to access downloads and 
+provide areas where data can be stored on the host.  However, the 'volumes' share is critical in providing a place to
+store attachments and query results which will be accessed using the __APPFACTORY_VOLUME_PATH__ environment variable.  
+__Shared Folders__  
+[[/images/environment-configs/virtualbox/shared folders.png|Shared Host Folders]]   
+
 
 # Services REST API
 * Clone services repo and run npm install
@@ -64,14 +71,65 @@ cd services
 npm install
 npm run build
 ```
+* Set git global attributes 
+``` javascript
+git config --global user.email "gmarshall142@gmail.com"
+git config --global user.name "gmarshall142" 
+git config --global user.password "*******"
+```
+
 * Setup a debug configuration that will run the services application (Webstorm example)
 This configuration will run the services application in debug mode.  Prior to starting the service the project build 
-script is run.
-__Services Debug Config    
+script is run.  
+__Services Debug Config__    
 [[/images/environment-configs/virtualbox/services debug config.png|Services Debug Configuration]]
 __Services Debug Config Build Step__     
 [[/images/environment-configs/virtualbox/services debug config build step.png|Services Debug Configuration Build Step]]   
-  
+
+* Obtain the IP addresses for both the host and guest machines
+__Host IP__  
+``` javascript
+~ $ ifconfig | grep 192.168
+	inet 192.168.1.4 netmask 0xffffff00 broadcast 192.168.1.255
+	inet 192.168.56.1 netmask 0xffffff00 broadcast 192.168.56.255
+```                    
+__Guest IP__  
+
+``` javascript
+C:\Users\gmarshall>ipconfig
+
+Windows IP Configuration
+
+
+Ethernet adapter Ethernet 2:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::cc77:2181:e856:4438%3
+   IPv4 Address. . . . . . . . . . . : 192.168.56.101
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter Ethernet 3:
+
+   Connection-specific DNS Suffix  . : home
+   Link-local IPv6 Address . . . . . : fe80::59a0:e201:c7f5:60cf%9
+   IPv4 Address. . . . . . . . . . . : 10.0.3.15
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.0.3.2ipconfig
+```                    
+* Environment Variables
+Environment variables are used to set values in the application such as user, password, host, port, etc.  The following 
+environment variables are set in the GUEST machine:
+* NODE_ENV=development    
+* POSTGRES_HOST=*host IP*   
+* POSTGRES_NAME=appfactory
+* POSTGRES_PORT=5432
+* POSTGRES_PSWD=*postgresql database user password*
+* POSTGRES_USER=appuser
+* VUE_APP_REST_HOST=*guest IP*
+* VUE_APP_REST_PORT=3000
+* APPFACTORY_VOLUME_PATH=w:\
+
 
 # Postgresql Database
 
