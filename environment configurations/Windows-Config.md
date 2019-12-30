@@ -165,8 +165,8 @@ npm install -g @vue/cli
 ```
 * Environment Variables
 Environment variables are used to set development variables and the application protocol to use:
-* VUE_APP_EMAIL=geoff.marshal.ctr@navy.mil
-* VUE_APP_PSWD=password
+* VUE_APP_EMAIL=__*default user email*__
+* VUE_APP_PSWD=__*default user password*__
 * VUE_APP_MODE=DEV
 * VUE_APP_LEVEL=debug
 * VUE_APP_PROTOCOL=http
