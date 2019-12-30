@@ -121,12 +121,12 @@ Ethernet adapter Ethernet 3:
 Environment variables are used to set values in the application such as user, password, host, port, etc.  The following 
 environment variables are set in the GUEST machine:
 * NODE_ENV=development    
-* POSTGRES_HOST=*host IP*   
+* POSTGRES_HOST=__*host IP*__   
 * POSTGRES_NAME=appfactory
 * POSTGRES_PORT=5432
-* POSTGRES_PSWD=*postgresql database user password*
+* POSTGRES_PSWD=__*postgresql database user password*__
 * POSTGRES_USER=appuser
-* VUE_APP_REST_HOST=*guest IP*
+* VUE_APP_REST_HOST=__*guest IP*__
 * VUE_APP_REST_PORT=3000
 * APPFACTORY_VOLUME_PATH=w:\
 
