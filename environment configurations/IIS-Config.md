@@ -56,5 +56,10 @@ Create a website called Web using HTTP and port 8080.  Set the physical path to 
 __Web Website Bindings__   
 [[/images/IIS and windows/web website bindings.png|Web Website Bindings]]    
 [[/images/IIS and windows/web website advanced settings.png|Web Website Advanced Settings]]   
+
+
+## NOTES
+* Any changes to the source require a rebuild of the ./dist directory.
+* Changes to the web application require that the Web website be restarted to guarantee that the page will not be cached.
   
 
