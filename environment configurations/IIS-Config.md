@@ -43,18 +43,18 @@ the \workspace\appfactory\dist directory.
 Create a website called Appfactory using IIS and Development Certificates.  Add two URL rewrite rules for sending HTTPS
 requests to the Services and Web applications running on the localhost.
 __Application Website Bindings__   
-[[/images/environment-configs/virtualbox/appfactory website bindings.png|Application Website Bindings]]    
-[[/images/environment-configs/virtualbox/appfactory website advanced settings.png|Application Website Advanced Settings]]   
+[[/images/IIS and windows/appfactory website bindings.png|Application Website Bindings]]    
+[[/images/IIS and windows/appfactory website advanced settings.png|Application Website Advanced Settings]]   
 __Application Website URL Rewrite Rules__  
-[[/images/environment-configs/virtualbox/appfactory website rewrite rules.png|Application Website URL Rewrite Rules]]  
+[[/images/IIS and windows/appfactory website rewrite rules.png|Application Website URL Rewrite Rules]]  
 __NOTE:__ The rewrite rule for the services using api/ in the URL will rewrite the call to http://localhost:3000 
 removing the api from the URL.  The rewrite rule for the web application sends the request to http://localhost:8080.  It
 is important that the services rule precedes the web rule.
 
 #### Web Website
-__Web Website Bindings__ 
 Create a website called Web using HTTP and port 8080.  Set the physical path to the 'appfactory/dist' directory.    
-[[/images/environment-configs/virtualbox/web website bindings.png|Web Website Bindings]]    
-[[/images/environment-configs/virtualbox/web website advanced settings.png|Web Website Advanced Settings]]   
+__Web Website Bindings__   
+[[/images/IIS and windows/web website bindings.png|Web Website Bindings]]    
+[[/images/IIS and windows/web website advanced settings.png|Web Website Advanced Settings]]   
   
 
