@@ -31,7 +31,7 @@ set POSTGRES_HOST=localhost
 
 
 ## Optional Steps
-2a. Setup local user as Postgresql user
+2a. Setup local user as Postgresql user and remove the need to enter password
   * create user _user-name_ with password null;
   * create database _user-name_;
   * alter user _user-name_ with superuser;
