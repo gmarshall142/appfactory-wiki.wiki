@@ -59,7 +59,7 @@ This will require adjustments to the VUE_APP_REST_HOST environment variable.
 * VUE_APP_MODE=DEV
 * VUE_APP_LEVEL=debug
 
-## Creating a Production Build
+### Creating a Production Build
 The Node projects can produce a production build by setting the NODE_ENV=production and running the project build:
 ``` javascript
 set NODE_ENV=production
@@ -67,13 +67,13 @@ npm run build
 ```
 This was done in both the services and the web project directories and populates the ./dist directory.
 
-## PM2
+### PM2
 > PM2 is a daemon process manager that will help you manage and keep your application online 24/7
 
 ``` javascript
 npm install pm2@latest -g
 ```
-# Services REST API
+### Starting Services REST API
 The services application is run in PM2 in order to provide a Process Manager for running the Node application.
 ``` javascript
 cd \workspace\services
