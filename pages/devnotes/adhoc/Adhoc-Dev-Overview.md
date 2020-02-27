@@ -11,3 +11,4 @@ _TBD_
 
 * [Results](Adhoc-Dev-Results "Adhoc developer results notes")
 * [Report Builder](Report-Builder-Overview "Report Builder overview")
+* [Report Templates](Report-Templates "Report Templates")

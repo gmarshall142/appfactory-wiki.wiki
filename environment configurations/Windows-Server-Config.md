@@ -80,3 +80,21 @@ cd \workspace\services
 pm2 start dist/index.js
 ```
 
+### NOTE: with the following steps any change/update of the code requires a rebuild of the project
+### NOTE: current means of running without pm2
+* start cmd box with administrator rights 
+``` javascript
+# setup appfactory
+cd \workspace\appfactory
+set NODE_ENV=production
+npm run build
+
+# setup services and start them 
+cd \workspace\services
+set NODE_ENV=production
+npm run build
+set NODE_ENV=
+node dist/index.js
+```
+* restart Appfactory and Web sites in IIS
+ 

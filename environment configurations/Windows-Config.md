@@ -152,7 +152,7 @@ host    all             all             192.168.1.4/24          trust
 ```
 
 # Vue Web Application
-* Clone services repo and run npm install
+##### Clone services repo and run npm install
 ``` javascript 
 cd \workspace
 git clone https://github.com/gmarshall142/appfactory.git
@@ -163,14 +163,14 @@ npm install
 ``` javascript 
 npm install -g @vue/cli
 ```
-* Environment Variables
+##### Environment Variables
 Environment variables are used to set development variables and the application protocol to use:
 * VUE_APP_EMAIL=__*default user email*__
 * VUE_APP_PSWD=__*default user password*__
 * VUE_APP_MODE=DEV
 * VUE_APP_LEVEL=debug
 * VUE_APP_PROTOCOL=http
-# env variables that control the sockjs callbacks from the Vue app
+##### Environment variables that control the sockjs callbacks from the Vue app
 * VUE_APP_WEB_HOST=__*guest IP*__
 * VUE_APP_WEB_PORT=8080
 
