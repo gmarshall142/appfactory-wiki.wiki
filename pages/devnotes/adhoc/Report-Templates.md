@@ -29,7 +29,4 @@ specifying the query.  Any column in the template can be included in the query.
 * ___comment__ - a name describing the column
 * __displayorder__ - the order that the column will appear in the default column selection list or 0 if not displayed by
 default
-* __linkColumn__ - causes query to include sub-query using the linkColumn information
-__TBD:__ determine whether this needs to be specified in the template or whether it is automatically set when creating
-the query JSON
  
