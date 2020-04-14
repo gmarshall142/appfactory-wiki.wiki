@@ -18,3 +18,5 @@
 * [Windows Configuration](Windows-Config "Windows Configuration")
 * [IIS Configuration](IIS-Config "IIS Configuration")
 * [Postgresql on Windows](Postgresql-Windows "Postgresql on Windows")
+* [Windows Deployment Notes](Windows-Deployment "Windows Deployment Notes")
+
