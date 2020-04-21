@@ -13,6 +13,7 @@
   * [Formiojs Version Upgrade Issues](Formio-Versions "Formiojs version issues")
   
 [Sample Application](Sample-App "Sample Application")
+[Testing](AppTesting "Testing")
 
 [Environment Configurations](Env-Configs "Environment Configurations")
 * [Windows Configuration](Windows-Config "Windows Configuration")
