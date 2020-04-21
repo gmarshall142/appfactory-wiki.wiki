@@ -13,4 +13,4 @@ body data to replace using Fuzzing tests.
 
 #### Running Attacks in ZAP
 The steps for authenticating and running attacks against the endpoints is described in:  
-[OWASP ZAP Testing Notes](RestApi-Zap-Testing "OWASP ZAP Testing Notes")
+[OWASP ZAP Testing Notes](Rest-Api-Zap-Testing "OWASP ZAP Testing Notes")
