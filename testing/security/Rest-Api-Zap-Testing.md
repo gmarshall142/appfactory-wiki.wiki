@@ -72,9 +72,10 @@ what aspects of the request can be substituted for with various attack substitut
 Fuzz Locations (right side) are specified by selecting a Header or Body value (left side) and clicking the Add button.
 #### URL Path Value
 In the image above the value in the URL to change would be 'appId':  
- PUT http://localhost:3000/applications/appId HTTP/1.1
+ PUT http://localhost:3000/applications/appId HTTP/1.1   
  This needs to be substituted with a valid application ID as the actual endpoint route is /applications/:appId.  In this
- example the test data has an application with an ID of 10.  So the 'appId' is highlight and the Add button is clicked.   
+ example the test data has an application with an ID of 10.  So the 'appId' is highlight and the Add button is clicked.
+    
 [[/images/testing/security/zap-replace-url-path.png|Steps to replace URL path element]]
 
     
