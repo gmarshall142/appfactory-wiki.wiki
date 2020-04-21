@@ -81,7 +81,7 @@ In the image above the value in the URL to change would be 'appId':
 #### Body Value
 In a similar way a value in the body JSON can be changed by clicking in the Body panel, selecting text (NOTE: it is best
 to select the text inside of the quotes), and clicking the Add button.  The following steps will replace the selected 
-text with Fuzz multiple Fuzz attack values:
+text with multiple Fuzz attack values:
 * In the 'Payloads' dialog click Add
 * In the 'Add Payload' dialog select:
   * Type: File Fuzzers
@@ -92,7 +92,7 @@ text with Fuzz multiple Fuzz attack values:
 * Click OK button : 'Payloads' dialog
 * Click Start Fuzzer button in the 'Fuzzer' dialog
 
-These steps will replace the selected strings with the values specified in the 'Add Payload' dialog/s.  The resultes can
+These steps will replace the selected strings with the values specified in the 'Add Payload' dialog/s.  The results can
 be inspected in the Fuzzer tab at the bottom of the screen.  The Services application console can also be inspected for
 what takes place on the Services server.
   
