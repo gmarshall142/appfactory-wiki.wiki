@@ -70,6 +70,12 @@ what aspects of the request can be substituted for with various attack substitut
 2. URL path
 3. Request body
 Fuzz Locations (right side) are specified by selecting a Header or Body value (left side) and clicking the Add button.
+#### Fuzzing Authentication
+It is important to note that in order for the Context Authentication to be run while running the Spider or Fuzzing tests
+it is necessary to enable Forced User Mode.  This is done by simply clicking the 'Forced User Mode' button to enabled,
+but it is very easy to miss since the default is set to disabled.
+[[/images/testing/security/zap-forced-user-mode.png|Forced User Mode]]    
+
 #### URL Path Value
 In the image above the value in the URL to change would be 'appId':  
  PUT http://localhost:3000/applications/appId HTTP/1.1   
