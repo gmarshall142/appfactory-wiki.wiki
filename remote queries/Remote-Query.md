@@ -42,6 +42,6 @@ The where clause is an object that contains nested conditions.  The objects have
   * key - reference information for the apptables ID and appcolumns ID __*TBD*__
 
 
-\[\[starts with]]
+'[[starts with]]'
 
     
