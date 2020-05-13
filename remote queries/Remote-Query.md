@@ -34,7 +34,7 @@ The where clause is an object that contains nested conditions.  The objects have
 * data - the condition data 
   * id - query operation (examples: "StartsWith", "Contains", "Equal", "InList", "NotStartsWith", "NotContains", 
   "NotEqual", "NotInList")
-  * data - template used to create the SQL condition. (example: "|501| \[\[starts with\]\] {Reply}")
+  * data - template used to create the SQL condition. (example: "|501| \\[\\[starts with\\]\\] {Reply}")
     * |501| - appcolumns table ID
     * \[\[starts with\]\] - condition operator that is replaced with the appropriate Postgres operator
     * {Reply} - the condition value
