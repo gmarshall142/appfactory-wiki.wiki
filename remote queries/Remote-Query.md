@@ -36,7 +36,7 @@ The where clause is an object that contains nested conditions.  The objects have
   "NotEqual", "NotInList")
   * data - template used to create the SQL condition. (example: "|501| \[[starts with\]] {Reply}")
     * |501| - appcolumns table ID
-    * \[\[starts with\]\] - condition operator that is replaced with the appropriate Postgres operator
+    * [\[starts with\]] - condition operator that is replaced with the appropriate Postgres operator
     * {Reply} - the condition value
   * ref - reference appcolumns table ID: the foreign key column __*TBD*__
   * key - reference information for the apptables ID and appcolumns ID __*TBD*__
