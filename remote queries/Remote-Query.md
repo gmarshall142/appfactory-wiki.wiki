@@ -62,3 +62,52 @@ The results array consists of results rows with column key/value pairs.
 * key - the column key which matches one of the header 'values'; examples: 'tbl_id', 'issues_issueid', 
 'issuetypes_issuetypeid' 
 * value - the column value for that row; examples: 928, "Test Closed", "Modification"
+### Results to File
+For large results sets it is possible to save the results to a file on the REST API server.  This can be done in the 
+Report Builder UI by selecting 'Results To File' when executing the query.
+ 
+[[/images/remote query/results-to-file-btn.png|Results To File button]]
+Results To File Message in the Report Builder UI;
+[[/images/remote query/results-to-file-message.png|Results To File message]]
+
+This adds a third property to the JSON request body with a report title:  
+``` javascript
+outputToFile: "Simple Query 4 Groups"
+```
+The HTTP request response will contain the name of the json file including the user email for the requestor and a .json
+extension:
+``` javascript
+Simple-Query-4-Groups__geoff.marshal.ctr@navy.mil.json
+```
+
+## Authentication
+If a adhoc query request is made without a valid session then the response will be 'Invalid session.'.  Requests made
+from the UI Report Builder page will require a session in order to access the Report Builder page and the results are
+either displayed in the 'Results' datatable at the bottom of the screen or saved to a file as described above.
+Requests made from a tool such as postman will need to send a request to start a session and will then need to include 
+the session cookie with the query requst.  Postman will include the cookie automatically after a successful login 
+request.
+
+### Postman Request Steps
+The request to login are made as a POST to /auth/login with specific Headers.  The NPKE_SUBJECT must contain a valid
+value that is in the application factory users table.  A session is created for the matching user and any data access 
+will be based on the session user's roles.
+  
+Calls are made to:   
+http://__*serverurl*__:__*port*__/auth/login  
+https://__*serverurl*__/api/auth/login  
+
+Headers:               
+* Content-Type: application/json
+* NPKE_SUBJECT: __*a valid npke_subject as created by the BIG IP proxy*__
+* NPKE_TYPE: CAC
+
+Response cookies:
+* mysession
+* mysession.sig
+
+The response cookies should then be added to the query request headers as:
+* Cookie:  mysession=eyJwYXNzcG9ydCI6eyJ1c2VyIjozNTc1fX0=; mysession.sig=h-t5gK2g4CYR05jW55BuxKhKIGI
+
+
+
