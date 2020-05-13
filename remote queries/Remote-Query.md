@@ -15,7 +15,9 @@ The request JSON consists of an array of columns that will be returned and a 'wh
 and nested arrays of query conditions.  It is important to note that the query JSON does not have to be written by hand
 as JSON but can be generated from the three Adhoc query screens (Report Builder, Ad Hoc Report, or Simple Query) The 
 query JSON is used on the server to construct a SQL request on the server.
+
 [[/images/remote query/json-request-viewer.png|Example query request JSON]]
+
 ### Columns
 The columns list determines what data is returned from the query.  The columns are a simple array of column objects that
 have the following properties:
