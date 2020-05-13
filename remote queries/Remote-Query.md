@@ -50,8 +50,11 @@ The where clause is an object that contains nested conditions.  The objects have
     * |501| - __appcolumns__ table ID
     * `[[starts with]]` - condition operator that is replaced with the appropriate Postgres operator
     * {Reply} - the condition value
-  * ref - reference __appcolumns__ table ID: the foreign key column [[__*TBD*__]]
-  * key - reference information for the __apptables__ ID and appcolumns ID [[__*TBD*__]]
+  * ref - the __appcolumns__ table ID for the column that references another table
+  * key - reference information for the __apptables__ ID and appcolumns ID.  The key captures the __apptables__ ID for
+  the referencing column.
+  In this example the ref: 488 is the History.workflowactionid that references a WorkflowAction record and id: 501 is 
+  the column (WorkflowAction.name) in that record that will be used in the condition.
 
  ## Results   
 The results are returned as JSON containing an array of 'headers' and an array of 'results'.
