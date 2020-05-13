@@ -13,20 +13,29 @@ https://__*serverurl*__/api/adhoc/__*:appId*__
 ## JSON Request Body
 The request JSON consists of an array of columns that will be returned and a 'whereClause' object that has an operator
 and nested arrays of query conditions.  It is important to note that the query JSON does not have to be written by hand
-as JSON but can be generated from the three Adhoc query screens (Report Builder, Ad Hoc Report, or Simple Query) The 
-query JSON is used on the server to construct a SQL request on the server.
+as JSON but can be generated from the three Adhoc query screens (Report Builder, Ad Hoc Report, or Simple Query). The 
+query JSON is used on the server to construct a SQL request on the server which is then executed against the application
+database.
 
+Sample request JSON sent in the request body.  
 [[/images/remote query/json-request-viewer.png|Example query request JSON]]
 
 ### Columns
-The columns list determines what data is returned from the query.  The columns are a simple array of column objects that
-have the following properties:
-* id - the appcolumns table ID
+The columns list determines what data is included in the SQL Select clause and returned from the query.  The columns are
+a simple array of column objects that have the following properties:
+* id - the __appcolumns__ table ID
 * label - the label to display 
-* value - [[__*TBD*__]]
+* value - used for foreign key IDs to flag whether to return the actual column ID value (true) rather than the
+referenced data (false) 
 * linkColumn - how the referenced column is handled in the database; This handles the differences between column names
 and JSON column names. (example of column inside a JSON column: `jsondata->>'issueid'`)
-* linkColumnId - the appcolumns table ID for the referenced column [[__*TBD*__]]
+* linkColumnId - the __appcolumns__ table ID for the column in the referencing table.  
+[[/images/remote query/request-column-linkcolumn.png|Example of use of linkColumn and linkColumnId]]   
+In this example linkColumnId: 485 is the History.issueid which references a WorkRequest record.  The column to be shown
+is id: 464 which is the WorkRequest.issuetypeid which references a IssueTypes record and will display the 
+IssueTypes.label value from that record.  In this way queries can handle two levels of reference, i.e. History => 
+WorkRequest => IssueTypes showing the name of the issue type. 
+  
 ### Where Clause
 The where clause is an object that contains nested conditions.  The objects have the following properties:
 * operator - 'any' or 'all' which translate into the query operators 'OR' and 'AND' respectively.
@@ -38,25 +47,26 @@ The where clause is an object that contains nested conditions.  The objects have
   * id - query operation (examples: "StartsWith", "Contains", "Equal", "InList", "NotStartsWith", "NotContains", 
   "NotEqual", "NotInList")
   * data - template used to create the SQL condition. (example: "|501| `[[starts with]]` {Reply}")
-    * |501| - appcolumns table ID
+    * |501| - __appcolumns__ table ID
     * `[[starts with]]` - condition operator that is replaced with the appropriate Postgres operator
     * {Reply} - the condition value
-  * ref - reference appcolumns table ID: the foreign key column [[__*TBD*__]]
-  * key - reference information for the apptables ID and appcolumns ID [[__*TBD*__]]
+  * ref - reference __appcolumns__ table ID: the foreign key column [[__*TBD*__]]
+  * key - reference information for the __apptables__ ID and appcolumns ID [[__*TBD*__]]
 
  ## Results   
 The results are returned as JSON containing an array of 'headers' and an array of 'results'.
- 
+
+Sample response JSON.   
 [[/images/remote query/json-response-viewer.png|Example query response JSON]]
 
 ### Headers
 The header array consists of header objects with the following properties:
 * text - the header text or label
 * value - the column key that will be used in the results object
-* columnname - the 'appcolumns' table ID
+* columnname - the __appcolumns__ table ID
 * displayorder - the column order in the results datatable
 * datatype - the column data type (integer, string, timestampe, etc)
-* tablename - the 'apptables' table ID
+* tablename - the __apptables__ table ID
 ### Results
 The results array consists of results rows with column key/value pairs.
 * key - the column key which matches one of the header 'values'; examples: 'tbl_id', 'issues_issueid', 
@@ -65,9 +75,10 @@ The results array consists of results rows with column key/value pairs.
 ### Results to File
 For large results sets it is possible to save the results to a file on the REST API server.  This can be done in the 
 Report Builder UI by selecting 'Results To File' when executing the query.
- 
+
+Results To File button in the UI. 
 [[/images/remote query/results-to-file-btn.png|Results To File button]]
-Results To File Message in the Report Builder UI;
+Results To File Message in the Report Builder UI.
 [[/images/remote query/results-to-file-message.png|Results To File message]]
 
 This adds a third property to the JSON request body with a report title:  
@@ -90,8 +101,8 @@ request.
 
 ### Postman Request Steps
 The request to login are made as a POST to /auth/login with specific Headers.  The NPKE_SUBJECT must contain a valid
-value that is in the application factory users table.  A session is created for the matching user and any data access 
-will be based on the session user's roles.
+value that is in the application factory __users__ table.  A session is created for the matching user and any data 
+access will be based on the session user's roles.
   
 Calls are made to:   
 http://__*serverurl*__:__*port*__/auth/login  
