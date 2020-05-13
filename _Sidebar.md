@@ -3,6 +3,7 @@
 * [Administration Pages](Admin-Overview "Administration Overview")
 * [Application Pages](Application-Pages "Application Pages")
 * [Application Security](Application-Security "Application Security")
+* [Remote Query Requests](Remote-Query "Remote Query Requests")
 
 [Developer Guide](Developer-Notes "Developer Guide")
 * [Developer Environment](Dev-Env, "Developer Environment Variables")
