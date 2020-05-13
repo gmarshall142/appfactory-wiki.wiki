@@ -23,7 +23,7 @@ The columns list determines what data is returned from the query.  The columns a
 have the following properties:
 * id - the appcolumns table ID
 * label - the label to display 
-* value - __*TBD*__
+* value - [[__*TBD*__]]
 * linkColumn - how the referenced column is handled in the database; This handles the differences between column names
 and JSON column names. (example of column inside a JSON column: `jsondata->>'issueid'`)
 * linkColumnId - the appcolumns table ID for the referenced column [[__*TBD*__]]
@@ -37,20 +37,13 @@ The where clause is an object that contains nested conditions.  The objects have
 * data - the condition data 
   * id - query operation (examples: "StartsWith", "Contains", "Equal", "InList", "NotStartsWith", "NotContains", 
   "NotEqual", "NotInList")
-<<<<<<< HEAD
   * data - template used to create the SQL condition. (example: "|501| `[[starts with]]` {Reply}")
     * |501| - appcolumns table ID
     * `[[starts with]]` - condition operator that is replaced with the appropriate Postgres operator
-=======
-  * data - template used to create the SQL condition. (example: "|501| \[[starts with\]] {Reply}")
-    * |501| - appcolumns table ID
-    * [\[starts with\]] - condition operator that is replaced with the appropriate Postgres operator
->>>>>>> 0a1402a44e8de38fd205d05aa6c8f7b85ad93f98
     * {Reply} - the condition value
   * ref - reference appcolumns table ID: the foreign key column [[__*TBD*__]]
   * key - reference information for the apptables ID and appcolumns ID [[__*TBD*__]]
 
-<<<<<<< HEAD
  ## Results   
 The results are returned as JSON containing an array of 'headers' and an array of 'results'.
  
@@ -69,9 +62,3 @@ The results array consists of results rows with column key/value pairs.
 * key - the column key which matches one of the header 'values'; examples: 'tbl_id', 'issues_issueid', 
 'issuetypes_issuetypeid' 
 * value - the column value for that row; examples: 928, "Test Closed", "Modification"
-=======
-
-`[[starts with]]`
-
-    
->>>>>>> 0a1402a44e8de38fd205d05aa6c8f7b85ad93f98
