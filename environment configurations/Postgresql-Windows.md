@@ -3,8 +3,8 @@ Installing Postgresql on Windows consists of the following steps:
 2. Add postgresql bin to Path
 3. Create appfactory users in psql
 ``` javascript
-create role appowner with login password __*appowner password*__;  # POSTGRES-PSWD environment variable
-create role appuser with login password _*'appuser password'*_;
+create role appowner with login password 'appowner password';  # POSTGRES-PSWD environment variable
+create role appuser with login password 'appuser password';
 ```
 4. Create database and schemas
 ``` javascript
