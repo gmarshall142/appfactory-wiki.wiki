@@ -1,5 +1,3 @@
-# Developer Notes
-
 ## Application Functionality
 * [Attachments](Attachments "Attachment functionality and technical issues")
 * [Server Requests](Server-Requests "Server Requests")
