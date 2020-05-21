@@ -6,8 +6,8 @@
 * [Remote Query Requests](Remote-Query "Remote Query Requests")
 
 [Developer Guide](Developer-Notes "Developer Guide")
-* [Developer Environment](Dev-Env, "Developer Environment Variables")
-* [Database](Database-Notes, "Database Notes")
+* [Developer Environment](Dev-Env "Developer Environment Variables")
+* [Database](Database-Notes "Database Notes")
 * [Workflow Processing](Workflow-Processing "Workflow Processing Notes")
 * [Adhoc Reports](Adhoc-Dev-Overview "Adhoc developer overview")
 * [Formio](Formio "Formio.js Overview")
