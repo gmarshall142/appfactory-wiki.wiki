@@ -11,12 +11,12 @@ __Example:__
 * Environment variable for help content path: __APPFACTORY_HELP_PATH=/Users/gmarshall/docker/volumes/help__ 
 
 The Help menu item will appear for those menuitem/pages that have a value in the Page.helppath column.  If the 
-Page.helppath column value is set to <Null> then the Help menu item will be hidden.
+Page.helppath column value is set to \<null> then the Help menu item will be hidden.
 
 __NOTE:__ It is best to make the help content for a page as granular as possible.  The help content is displayed at the 
 top of the page so succinct information without images is probably the most helpful when explaining how to input 
 information in the page's form.  More elaborate information regarding an application can be provided on other pages 
-withing the Wiki.
+within the Wiki.
  
 ### Running the script
 The script is located in the services project: scripts/help/markdownDirectory.js and takes 3 parameters:
