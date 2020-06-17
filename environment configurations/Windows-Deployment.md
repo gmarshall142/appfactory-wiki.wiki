@@ -77,7 +77,59 @@ set NODE_ENV=development
 npm run build
 ```
 
+## Deploying to a Server with no Internet Access
+Normally the Node and Vue projects are deployed using __'git clone'__ to download the code and then __'node install'__
+to build the dependencies in the __'node_modules'__ directory.  Then the *compiled* code is built in the __'./dist'__
+directory producing code that is ES5 compliant and will run in any browser.  
 
+These steps require Internet access to retrieve dependencies which may not be available.  In order to work around this
+restriction it is possible to build the project externally and take a snapshot of the directories.  This can be done 
+using the following:
+* Tar - using the *node pack* to generate a tarball and the *tar* command to expand on the destination server.  The
+advantage is a smaller package that can be adjusted to have just the needed components.
+* ZIP - using zip to capture the whole directory including development components.  The advantage is that ZIP is 
+guaranteed to be present on a Windows server.
+
+#### Common Steps to Prepare the Directory
+The following steps are done on a workstation with Internet access:
+``` bash
+git pull origin master
+npm install
+set NODE_ENV=|production/development|
+npm run build
+```
+
+#### ZIP
+Capture the application directory using the windows command to 'send to compressed folder':
+* right click on the directory 
+* select *Send to*
+* select *Compressed (zipped) folder*
+This will create a *.zip file that can be uploaded to the server.  Once on the server the file is unzipped by right 
+clicking on the file and choosing *Extract all*.   
+Once the folder is unzipped and named correctly it can be used as normal depending on the services or appfactory
+directory.
+
+#### TAR
+A compressed tarball can be created by running the command *npm pack*.  The contents can be controlled by specifying 
+what to ignore (.npmignore) and what dependencies to retrieve from the node_modules (bundledDependencies in the 
+package.json file).  The .npmignore and package.json files are contained in the project repositories.  
+The following cmdline will produce a .tgz tarball:
+``` bash
+npm pack
+```
+The tarball can be updated to the the target server and unpacked using:
+``` bash
+tar -xvf |name of the .tgz|
+```
+Once the folder is unzipped and named correctly it can be used as normal depending on the services or appfactory
+directory.
+
+__*NOTE:*__ Using both techniques has been discussed using the following steps to produce a minimized ZIP that can be
+easily unzipped on a Windows server:
+1. *npm pack* to produce a minimal production directory
+2. unpack the .tgz file into a directory
+3. zip the production directory producing a .ZIP file for upload
+ 
 
 
 
